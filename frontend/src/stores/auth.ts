@@ -62,6 +62,8 @@ export const useAuthStore = defineStore('auth', () => {
         // Guardar datos básicos en localStorage si se requiere recordar
         if (rememberMe) {
           localStorage.setItem('user', JSON.stringify(response.data.user))
+          localStorage.setItem('authToken', response.data.token)
+          
         }
 
         // Redirigir según el rol del usuario
